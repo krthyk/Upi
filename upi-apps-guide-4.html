@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 Underrated UPI Apps They Don't Want You to Know</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Google Sans',sans-serif;line-height:1.8;background:#fff;color:#111;transition:background 0.3s,color 0.3s}
+.dark{background:#111;color:#eee}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:100}
+.dark nav{border-color:#2a2a2a;background:#111}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600}
+.brand img{width:28px}
+
+/* TOGGLE */
+.toggle{display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;user-select:none}
+.switch{position:relative;display:inline-block;width:44px;height:22px}
+.switch input{display:none}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:transparent;border:1.5px solid #bbb;border-radius:20px;transition:0.3s}
+.slider:before{content:"";position:absolute;height:14px;width:14px;left:3px;bottom:3px;background:#bbb;border-radius:50%;transition:.3s}
+input:checked + .slider{border-color:#888}
+input:checked + .slider:before{transform:translateX(20px);background:#888}
+
+/* CONTAINER */
+.container{max-width:860px;margin:auto;padding:24px 22px 40px}
+
+/* HERO */
+.hero{margin-top:36px}
+.hero h1{font-size:33px;margin-bottom:12px;line-height:1.32;font-weight:600}
+.dark .hero h1{color:#f0f0f0}
+
+/* META ROW */
+.meta-row{display:flex;align-items:center;gap:16px;font-size:12.5px;color:#999;margin-bottom:24px;flex-wrap:wrap}
+.meta-row span{display:flex;align-items:center;gap:5px}
+
+/* INTRO TEXT */
+.intro-text{font-size:15px;color:#444;line-height:1.9}
+.dark .intro-text{color:#bbb}
+
+/* RANT BLOCK */
+.rant{margin:26px 0;padding:18px 20px;border-left:3px solid #ddd;font-size:14.5px;color:#555;line-height:1.85}
+.dark .rant{border-color:#333;color:#aaa}
+.rant strong{color:#111;font-weight:600}
+.dark .rant strong{color:#ddd}
+
+/* UPI GUIDE LINK */
+.guide-link{display:flex;align-items:center;gap:12px;margin:28px 0;padding:14px 18px;border:1px solid #e5e5e5;border-radius:9px;text-decoration:none;color:#111;font-size:14px;transition:background 0.2s}
+.guide-link:hover{background:#fafafa}
+.dark .guide-link{border-color:#282828;color:#eee}
+.dark .guide-link:hover{background:#181818}
+.guide-link .gl-icon{width:36px;height:36px;border-radius:8px;background:#f3f3f3;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;color:#555}
+.dark .guide-link .gl-icon{background:#222;color:#aaa}
+.guide-link .gl-text{display:flex;flex-direction:column;gap:1px;flex:1}
+.guide-link .gl-label{font-weight:600;font-size:13.5px}
+.guide-link .gl-sub{font-size:12px;color:#aaa}
+.guide-link .gl-arrow{font-size:13px;color:#bbb}
+
+/* APP SECTION */
+.app{margin-top:68px;padding-bottom:48px}
+
+/* APP HEADER */
+.app-header h2{font-size:26px;margin-bottom:4px}
+.app-tag{font-size:11px;background:#e8f0fe;color:#3366cc;border-radius:20px;padding:3px 10px;font-weight:500;display:inline-block;margin-bottom:8px}
+.dark .app-tag{background:#1c2a40;color:#7aaaff}
+.app-tag.green{background:#e6f4ea;color:#1a7a3c}
+.dark .app-tag.green{background:#0d2616;color:#5dba7a}
+.app-tag.orange{background:#fff3e0;color:#b85e00}
+.dark .app-tag.orange{background:#2a1a00;color:#f4a830}
+.app-tag.purple{background:#f3e8ff;color:#7c3aed}
+.dark .app-tag.purple{background:#1e0a36;color:#c084fc}
+.app-tag.grey{background:#f2f2f2;color:#555}
+.dark .app-tag.grey{background:#222;color:#aaa}
+
+/* STAR RATING */
+.rating-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.stars-wrap{position:relative;display:inline-block;line-height:1}
+.stars-empty{color:#ddd;font-size:14px;letter-spacing:2px}
+.dark .stars-empty{color:#444}
+.stars-filled{position:absolute;top:0;left:0;overflow:hidden;white-space:nowrap;color:#f7b500;font-size:14px;letter-spacing:2px}
+.rating-num{font-size:12.5px;font-weight:600;color:#555}
+.dark .rating-num{color:#bbb}
+.rating-count{font-size:11px;color:#aaa}
+
+/* IMAGE */
+.app img{width:100%;border-radius:10px;margin:18px 0;max-height:300px;object-fit:cover}
+.source{font-size:11px;color:#bbb;margin-top:-12px;margin-bottom:16px}
+
+/* OVERVIEW */
+.overview{font-size:15px;color:#333;margin-bottom:20px;line-height:1.9}
+.dark .overview{color:#ccc}
+
+/* SECTIONS */
+.section-title{font-weight:600;font-size:13px;letter-spacing:0.5px;text-transform:uppercase;margin-top:22px;margin-bottom:10px;color:#888}
+.dark .section-title{color:#666}
+
+/* FEATURE LIST */
+.feature-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+@media(max-width:600px){.feature-list{grid-template-columns:1fr}}
+.feature-list li{font-size:14px;display:flex;align-items:flex-start;gap:7px;padding:4px 0}
+.feature-list li::before{content:"›";color:#aaa;font-weight:700;flex-shrink:0}
+
+/* PROS CONS */
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
+@media(max-width:600px){.pros-cons{grid-template-columns:1fr}}
+.pros h4,.cons h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.pros h4{color:#1a7a3c}
+.cons h4{color:#c0392b}
+.pros ul,.cons ul{list-style:none}
+.pros li,.cons li{font-size:13.5px;margin:4px 0;display:flex;align-items:flex-start;gap:6px}
+.pros li::before{content:"✓";color:#1a7a3c;font-weight:700;flex-shrink:0}
+.cons li::before{content:"×";color:#e03030;font-weight:700;flex-shrink:0;font-size:15px;line-height:1.4}
+
+/* BUTTONS */
+.app-buttons{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{text-decoration:none;border:1px solid #ddd;padding:9px 15px;border-radius:7px;font-size:13.5px;display:inline-flex;gap:7px;align-items:center;color:#111;font-family:inherit;cursor:pointer;background:none;transition:background 0.2s}
+.btn:hover{background:#f5f5f5}
+.dark .btn{border-color:#333;color:#eee}
+.dark .btn:hover{background:#1e1e1e}
+
+/* BOTTOM ACTIONS */
+.bottom-actions{margin-top:56px;display:flex;flex-direction:column;gap:10px}
+.action-btn{text-decoration:none;border:1px solid #e8e8e8;padding:12px 16px;border-radius:9px;font-size:14px;display:flex;gap:12px;align-items:center;color:#111;font-family:inherit;cursor:pointer;background:none;transition:background 0.2s;width:100%;text-align:left}
+.action-btn:hover{background:#fafafa}
+.dark .action-btn{border-color:#252525;color:#eee}
+.dark .action-btn:hover{background:#1a1a1a}
+.action-btn .icon{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:#f3f3f3;color:#555}
+.dark .action-btn .icon{background:#222;color:#aaa}
+.action-btn .text-wrap{display:flex;flex-direction:column;gap:1px}
+.action-btn .label{font-weight:600;font-size:13.5px}
+.action-btn .sub{font-size:12px;color:#aaa}
+
+/* BONUS SECTION */
+.bonus-intro{margin-top:68px;padding-bottom:0}
+.bonus-lead{font-size:15px;color:#444;line-height:1.9}
+.dark .bonus-lead{color:#bbb}
+.bonus-tip-label{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#888;margin-bottom:12px}
+.dark .bonus-tip-label{color:#666}
+.bonus-tip-label span{font-size:16px}
+
+/* OUTRO */
+.outro{margin-top:56px;padding:0}
+.section-end-label{font-size:19px;font-weight:600;margin-bottom:14px;color:#111}
+.dark .section-end-label{color:#eee}
+.outro p{font-size:15px;color:#444;line-height:1.9;margin-bottom:14px}
+.dark .outro p{color:#bbb}
+.outro p:last-child{margin-bottom:0}
+
+/* DISCLAIMER */
+.disclaimer{margin-top:40px;font-size:12px;color:#bbb;line-height:1.7;padding-top:16px;border-top:1px solid #f0f0f0}
+.dark .disclaimer{color:#555;border-color:#1e1e1e}
+
+/* FOOTER */
+footer{text-align:center;padding:40px;color:#aaa;font-size:13px}
+
+/* LEGAL MODAL */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;z-index:999}
+.modal.open{display:flex}
+.modal-content{background:#fff;padding:30px;max-width:520px;width:90%;border-radius:12px;position:relative;max-height:82vh;overflow-y:auto}
+.dark .modal-content{background:#1a1a1a;color:#eee}
+.modal-close{position:absolute;top:12px;right:14px;font-size:22px;cursor:pointer;color:#888;background:none;border:none;font-family:inherit;line-height:1;padding:4px 7px;border-radius:4px}
+.modal-close:hover{background:#f0f0f0;color:#333}
+.dark .modal-close:hover{background:#2a2a2a;color:#eee}
+.modal-title{font-size:17px;font-weight:600;margin-bottom:18px;padding-right:30px}
+.modal-content p{font-size:13.5px;line-height:1.85;color:#444;margin-bottom:12px}
+.dark .modal-content p{color:#ccc}
+.modal-content strong{color:#111}
+.dark .modal-content strong{color:#eee}
+.divider{border:none;border-top:1px solid #eee;margin:16px 0}
+.dark .divider{border-color:#2a2a2a}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <img src="https://images.icon-icons.com/2699/PNG/512/upi_logo_icon_169316.png" alt="UPI">
+    UPI Apps Guide
+  </div>
+  <div class="toggle" onclick="toggleDark()">
+    <span id="toggleLabel">Dark mode</span>
+    <label class="switch" onclick="event.stopPropagation()">
+      <input type="checkbox" id="darkToggle" onchange="toggleDark()">
+      <span class="slider"></span>
+    </label>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>6 Underrated UPI Apps They Don't Want You to Know: Max Cashback and Many Other Benefits 🤫</h1>
+
+    <div class="meta-row">
+      <span><i class="fa-regular fa-clock"></i> 8 min read</span>
+      <span><i class="fa-regular fa-calendar"></i> March 2026</span>
+      <span><i class="fa-solid fa-mobile-screen"></i> UPI · Fintech · India</span>
+    </div>
+
+    <div class="intro-text">
+      <p>
+        Cast your mind back to 2017 or 2018. Every UPI transaction felt like a small lottery. Google Pay was handing out guaranteed cashback on every single payment. PhonePe had scratch cards that actually gave you money. Paytm was throwing promotional credits at you for just opening the app. Paying your electricity bill gave you Rs 50 back. Recharging your phone saved you Rs 10 every time. Those were genuinely good days for the average digital payment user.
+      </p>
+    </div>
+
+    <div class="rant">
+      <strong>Then things quietly changed.</strong> The scratch cards stayed, but the "Better Luck Next Time" messages started appearing more and more often. The guaranteed cashback turned into "up to" cashback, which in practice meant almost never. The promotional coupons shifted from direct money to brand vouchers, most of which expire before you remember to use them. Paytm cashback went into a Paytm wallet you could never quite spend properly. Google Pay rewards became collectibles and stamps. PhonePe started pushing insurance products instead.
+      <br><br>
+      And then came the platform fees. Recharging your prepaid number now costs an extra Rs 2 or Rs 3 in "convenience charges." Paying your electricity bill, broadband, or gas adds a processing fee on top. These fees are small individually, but if you are a regular user making 20 to 30 payments a month, you are effectively paying Rs 50 to Rs 100 extra every month just to use apps that used to reward you for doing the same thing.
+      <br><br>
+      <strong>Yet most of us have not switched.</strong> Why? Habit, mostly. PhonePe is already on your home screen. Your contacts are already linked on Google Pay. You know where the QR scanner button is. Change feels like effort, and for something as mundane as a payment app, the motivation rarely feels strong enough. The result is that the big three have effectively captured the market through inertia, not merit.
+      <br><br>
+      What very few people realise is that a new generation of UPI apps has arrived and they are actively competing for your attention with real cashback on almost every transaction, no platform fees on recharges and bills, free credit cards you can link to UPI, built-in credit lines, fixed deposit options, and gold purchases. These apps want to earn your habit from scratch, so they are putting real money on the table to do it.
+      <br><br>
+      <strong>A practical tip if you use UPI heavily:</strong> do not pick just one of these apps. Rotate between two or three of them depending on which is running the best cashback at a given time. The rewards compound meaningfully over a month of regular transactions. The six apps below are worth bookmarking and trying, even if just for a week.
+    </div>
+
+    <a class="guide-link" href="upi-guide.html" target="_blank">
+      <span class="gl-icon"><i class="fa-solid fa-book-open"></i></span>
+      <span class="gl-text">
+        <span class="gl-label">New to UPI? Read the complete beginner's guide</span>
+        <span class="gl-sub">What is UPI, how to register, get your UPI ID, and make your first payment</span>
+      </span>
+      <span class="gl-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+  </div>
+
+  <!-- ======= NAVI ======= -->
+  <div class="app" id="navi">
+    <div class="app-header">
+      <span class="app-tag green">Fintech · Loans · Insurance</span>
+      <h2>1. Navi</h2>
+    </div>
+    <div class="rating-row">
+      <div class="stars-wrap" id="stars-navi"></div>
+      <span class="rating-num">4.5/5</span>
+      <span class="rating-count">(4.66M+ Play Store reviews)</span>
+    </div>
+    <img src="https://play-lh.googleusercontent.com/9bxPL4W6q6d5rzbfXIF0TPaKddDewjPTaIiSg3uvhmeQ3CCCcRLong7tIphxb1vbmd8cShDzpdEE71Q6ib9t=w5120-h2880-rw" alt="Navi App">
+
+    <p class="overview">
+      Navi is a rapidly growing fintech platform founded by Sachin Bansal, the co-founder of Flipkart, along with Ankit Agarwal, launched in December 2018 under Navi Technologies Limited. The platform was built with a single guiding philosophy: making financial services simple, affordable, and universally accessible through a mobile-first approach. What distinguishes Navi from most other UPI apps is its genuine integration of financial products alongside payments. Rather than treating UPI as an isolated feature, Navi weaves together instant personal loans, comprehensive health insurance, and investment services into one clean interface.
+      <br><br>
+      As of early 2025, Navi has emerged as the fourth-largest UPI app in India by transaction volume, processing over 260 million transactions in a single month, a figure that places it remarkably close behind the big three. The app is NPCI-approved and currently holds the number 2 position in the Free Finance category on the Google Play Store. Its UPI feature works across all linked bank accounts and supports bill payments, merchant QR scans, and person-to-person transfers.
+    </p>
+    <div class="section-title">Key Features</div>
+    <ul class="feature-list">
+      <li>Fast UPI payments and QR scan-and-pay</li>
+      <li>Instant personal loans up to Rs 20 lakh</li>
+      <li>Health insurance up to Rs 3 crore coverage</li>
+      <li>Cashless claims at 12,000+ network hospitals</li>
+      <li>Home loans up to Rs 5 crore (select cities)</li>
+      <li>Referral rewards programme</li>
+      <li>Minimal, clutter-free interface</li>
+      <li>Bill payments and utility recharges</li>
+    </ul>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>Exceptionally clean and minimal UI</li>
+          <li>Integrated loans, insurance and UPI in one app</li>
+          <li>Strong loan eligibility from Rs 3L annual income</li>
+          <li>NPCI approved and RBI regulated products</li>
+          <li>Fast transaction processing speed</li>
+          <li>Occasional cashback campaigns for users</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>Cashback offers are infrequent and inconsistent</li>
+          <li>Credit line closure process is slow and offline</li>
+          <li>Max credit line transaction limit is only Rs 2,000</li>
+          <li>Home loans limited to select cities only</li>
+        </ul>
+      </div>
+    </div>
+    <div class="app-buttons">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.naviapp" target="_blank">
+        <i class="fa-solid fa-download"></i> Download the App
+      </a>
+      <a class="btn" href="https://navi.com" target="_blank">
+        <i class="fa-solid fa-globe"></i> Visit Official Website
+      </a>
+    </div>
+  </div>
+
+  <!-- ======= SUPER.MONEY ======= -->
+  <div class="app" id="supermoney">
+    <div class="app-header">
+      <span class="app-tag orange">Credit-First · Cashback · FD</span>
+      <h2>2. Super.money</h2>
+    </div>
+    <div class="rating-row">
+      <div class="stars-wrap" id="stars-super"></div>
+      <span class="rating-num">4.6/5</span>
+      <span class="rating-count">(986K+ Play Store reviews)</span>
+    </div>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRPNC5b39RCWnh0Hwnkj4q4V-CgF0Tl86AHwcGAqua-T4b87HbN7JO8G9G&s=10" alt="Super.money App">
+
+    <p class="overview">
+      Super.money is Flipkart Group's bold attempt to build India's most rewarding UPI platform. Unlike conventional UPI apps that hand out scratch cards and coins with dubious value, super.money is structured around a credit-first philosophy, offering guaranteed real cashback on every transaction, every time. The app was formally launched in 2024 and by early 2025 had already surpassed CRED to become the fifth-largest UPI app in India by transaction volume, processing over 139 million transactions in a single month.
+      <br><br>
+      Its headline product, the superCard, issued in partnership with Utkarsh Small Finance Bank, brings a credit card natively onto UPI rails, enabling users to earn cashback while building their credit score simultaneously. The app also offers superFD, a fixed deposit product with interest rates up to 9.5% per annum, with all deposits insured by DICGC up to Rs 5 lakh. The app partners with Yes Bank for UPI infrastructure and is fully NPCI-approved. Supported merchants include Flipkart, Amazon, Swiggy, Zomato, BlinkIt, Uber, Ola, BookMyShow, and hundreds more.
+    </p>
+    <div class="section-title">Key Features</div>
+    <ul class="feature-list">
+      <li>Guaranteed cashback on every UPI payment (up to 5%)</li>
+      <li>superCard: RuPay credit card on UPI rails</li>
+      <li>superFD: Fixed deposits at up to 9.5% p.a.</li>
+      <li>superCash: Instant pre-approved loans from 10.49%</li>
+      <li>Default camera scan mode for faster payments</li>
+      <li>Instant balance check without banking passwords</li>
+      <li>Wide merchant support across Flipkart, Amazon, Swiggy</li>
+      <li>Robust security for payments and personal data</li>
+    </ul>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>Genuine, transparent cashback with no scratch cards</li>
+          <li>Credit card integrated with UPI, a first in India</li>
+          <li>SuperFD offers 9.5% interest, DICGC insured</li>
+          <li>Clean, modern, and intuitive interface</li>
+          <li>Credit building for all users from Rs 100 onwards</li>
+          <li>Fast-growing merchant acceptance network</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>Bill payment features are limited vs older apps</li>
+          <li>Cashback rate drops for smaller transactions below Rs 500</li>
+          <li>Supercard eligibility may show waitlists</li>
+          <li>Relatively newer, some features still maturing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="app-buttons">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=money.super.payments" target="_blank">
+        <i class="fa-solid fa-download"></i> Download the App
+      </a>
+      <a class="btn" href="https://super.money" target="_blank">
+        <i class="fa-solid fa-globe"></i> Visit Official Website
+      </a>
+    </div>
+  </div>
+
+  <!-- ======= KREDIT.PE ======= -->
+  <div class="app" id="kreditpe">
+    <div class="app-header">
+      <span class="app-tag purple">Credit Card · Gold · FD</span>
+      <h2>3. Kredit.Pe</h2>
+    </div>
+    <div class="rating-row">
+      <div class="stars-wrap" id="stars-kreditpe"></div>
+      <span class="rating-num">4.2/5</span>
+      <span class="rating-count">(Play Store)</span>
+    </div>
+    <img src="https://cdn0.desidime.com/attachments/photos/1030439/original/rupaycc.jpg?1711691923" alt="Kredit.Pe">
+
+    <p class="overview">
+      Kredit.Pe is a Bengaluru-based fintech platform developed by WTEX Fintech Pvt. Ltd., launched in August 2024 by founder Prashant Kumar, a team comprising alumni from IIT, IIM, Flipkart, Microsoft, and Samsung. The app's core differentiation lies in making cashback rewards the centrepiece of UPI, rather than an afterthought. Users earn 1% cashback on all UPI transactions with linked bank accounts, 2% when using any linked RuPay credit card, and a substantial 3% with Kredit.Pe's exclusive credit cards.
+      <br><br>
+      The platform offers two credit card products: the SBM Kredit.Pe Card, accessible to anyone with no credit history required and backed by a Rs 2,000 FD, and the Yes Bank ACE Credit Card, for users with a good CIBIL score, offering 5% milestone cashback on UPI spends exceeding Rs 25,000 per month. The app also supports 24-karat digital gold purchases with 5% instant discount via cashback, and RBI-regulated fixed deposits through Unity Small Finance Bank. The app is PCI DSS, ISO 27001, and ISO 27701 certified.
+    </p>
+    <div class="section-title">Key Features</div>
+    <ul class="feature-list">
+      <li>1 to 3% cashback on every UPI payment</li>
+      <li>SBM Kredit.Pe Card: no credit history needed</li>
+      <li>Yes Bank ACE Credit Card with 5% milestone cashback</li>
+      <li>RuPay credit card linking for all users</li>
+      <li>Digital gold purchase with 5% cashback discount</li>
+      <li>Unity Bank FD from Rs 1,000, DICGC insured</li>
+      <li>Bill payments and mobile recharges with bonus Rs 10</li>
+      <li>UPI Autopay for recurring subscriptions</li>
+    </ul>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>Best cashback rate for RuPay credit card users</li>
+          <li>Credit card accessible to everyone, no CIBIL needed</li>
+          <li>ISO and PCI DSS certified with strong security</li>
+          <li>Gold investment with instant cashback discount</li>
+          <li>Clean, intuitive interface with fast payments</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>Newer app with a smaller, growing user base</li>
+          <li>SBM card requires a Rs 2,000 fixed deposit upfront</li>
+          <li>Voucher discounts are the primary redemption method</li>
+          <li>ACE card benefits require a strong CIBIL score</li>
+        </ul>
+      </div>
+    </div>
+    <div class="app-buttons">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.kreditpe.android.app" target="_blank">
+        <i class="fa-solid fa-download"></i> Download the App
+      </a>
+      <a class="btn" href="https://kredit.pe" target="_blank">
+        <i class="fa-solid fa-globe"></i> Visit Official Website
+      </a>
+    </div>
+  </div>
+
+  <!-- ======= BHIM ======= -->
+  <div class="app" id="bhim">
+    <div class="app-header">
+      <span class="app-tag grey">Government · Secure · Simple</span>
+      <h2>4. BHIM UPI</h2>
+    </div>
+    <div class="rating-row">
+      <div class="stars-wrap" id="stars-bhim"></div>
+      <span class="rating-num">4.2/5</span>
+      <span class="rating-count">(50M+ Play Store downloads)</span>
+    </div>
+    <img src="https://www.bhimupi.org.in/images/bhim/BHIM-web-banner.png" alt="BHIM UPI">
+
+    <p class="overview">
+      BHIM, which stands for Bharat Interface for Money, is the official UPI application developed directly by the National Payments Corporation of India, launched on 30th December 2016. Named in honour of Dr. B.R. Ambedkar, BHIM was among the first apps to bring UPI to the masses and continues to serve as the reference implementation of what UPI should be: direct, secure, and accessible in over 12 languages.
+      <br><br>
+      In December 2025, BHIM processed roughly 150 to 160 million UPI transactions, reflecting steady and consistent adoption driven primarily by users who prefer no-frills bank-to-bank transfers without commercial distractions. The latest versions of BHIM have introduced a refreshed UI, Family Mode for managing payments for dependents, UPI Lite for PIN-less payments up to Rs 500, UPI Circle for delegated payments, RuPay Credit Card on UPI support, and gift cards. Crucially, BHIM is ad-free and carries no commercial agenda, making it the most trustworthy option for users who prioritise security and simplicity above everything else.
+    </p>
+    <div class="section-title">Key Features</div>
+    <ul class="feature-list">
+      <li>Direct, secure bank-to-bank UPI transfers</li>
+      <li>UPI Lite: PIN-less payments up to Rs 500</li>
+      <li>UPI Circle: delegated payment access</li>
+      <li>Family Mode: manage family member payments</li>
+      <li>RuPay Credit Card on UPI support</li>
+      <li>12+ Indian language support</li>
+      <li>Bill payments, FASTag recharge, utilities</li>
+      <li>Split expenses with friends in-app</li>
+    </ul>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>Developed and backed by NPCI (government body)</li>
+          <li>Completely ad-free experience</li>
+          <li>UPI Lite enables fast, PIN-less micro payments</li>
+          <li>Multi-language support, accessible across India</li>
+          <li>No commercial data harvesting concerns</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>No cashback or reward ecosystem</li>
+          <li>Historically slow to adopt new UI trends</li>
+          <li>iOS support has had occasional compatibility issues</li>
+          <li>Not ideal for users seeking a super-app experience</li>
+        </ul>
+      </div>
+    </div>
+    <div class="app-buttons">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=in.org.npci.upiapp" target="_blank">
+        <i class="fa-solid fa-download"></i> Download the App
+      </a>
+      <a class="btn" href="https://bhimupi.org.in" target="_blank">
+        <i class="fa-solid fa-globe"></i> Visit Official Website
+      </a>
+    </div>
+  </div>
+
+  <!-- ======= BHARATPE ======= -->
+  <div class="app" id="bharatpe">
+    <div class="app-header">
+      <span class="app-tag orange">Merchant · Loans · QR</span>
+      <h2>5. BharatPe</h2>
+    </div>
+    <div class="rating-row">
+      <div class="stars-wrap" id="stars-bharatpe"></div>
+      <span class="rating-num">4.0/5</span>
+      <span class="rating-count">(10M+ Play Store downloads)</span>
+    </div>
+    <img src="https://cdn.aptoide.com/imgs/b/2/3/b2332e39cd1f5d330348e6a198910619_fgraphic.png" alt="BharatPe App">
+
+    <p class="overview">
+      BharatPe, developed by Resillient Innovations Private Limited and headquartered in Gurugram, started life as a merchant payments platform built around a single interoperable QR code. That product allowed any business to accept payments from any UPI app without paying per-transaction fees, a singular insight that drove the company to over 7 million merchants across India, making it one of the largest merchant payment networks in the country.
+      <br><br>
+      Over time, BharatPe expanded into financial services for both merchants and consumers, offering working capital loans, POS card machines via BharatSwipe, and an investment product that pays up to 12% annual interest on idle balances. The consumer app supports full UPI payments, bill payments, person-to-person transfers, and a co-branded credit card. For small business owners and kirana store operators who want a single solution for accepting payments and accessing business credit, BharatPe remains one of the most practically useful apps available.
+    </p>
+    <div class="section-title">Key Features</div>
+    <ul class="feature-list">
+      <li>Universal interoperable QR for all UPI apps</li>
+      <li>UPI and card payments via BharatSwipe POS</li>
+      <li>Earn up to 12% interest on account balance</li>
+      <li>Business loans from RBI-approved NBFC partners</li>
+      <li>Bill payments and instant bank transfers</li>
+      <li>Co-branded credit card for consumers</li>
+      <li>Instant withdrawals to linked bank account</li>
+      <li>Rewards and cashback ecosystem for consumers</li>
+    </ul>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>Best app for merchants and small business owners</li>
+          <li>Earn 12% interest on idle balance, credited daily</li>
+          <li>7M+ merchant network with proven reliability</li>
+          <li>Loans available via RBI-regulated NBFC partners</li>
+          <li>Supports debit and credit card payments via BharatSwipe</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>Consumer app experience lags behind merchant app</li>
+          <li>Occasional app loading issues reported by users</li>
+          <li>Credit card bill payments have had reliability concerns</li>
+          <li>Not ideal as a primary UPI app for individual users</li>
+        </ul>
+      </div>
+    </div>
+    <div class="app-buttons">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.bharatpe.app" target="_blank">
+        <i class="fa-solid fa-download"></i> Download the App
+      </a>
+      <a class="btn" href="https://bharatpe.com" target="_blank">
+        <i class="fa-solid fa-globe"></i> Visit Official Website
+      </a>
+    </div>
+  </div>
+
+  <!-- ======= CRED ======= -->
+  <div class="app" id="cred">
+    <div class="app-header">
+      <span class="app-tag purple">Credit Cards · Premium · Rewards</span>
+      <h2>6. CRED</h2>
+    </div>
+    <div class="rating-row">
+      <div class="stars-wrap" id="stars-cred"></div>
+      <span class="rating-num">4.5/5</span>
+      <span class="rating-count">(1Cr+ Play Store downloads)</span>
+    </div>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG8lfqdek6ii90ey61CPNF7ERlpwywMFb8WBgSkWp8yg&s=10" alt="CRED App">
+
+    <p class="overview">
+      CRED, developed by Dreamplug Technologies Private Limited and headquartered in Indiranagar, Bengaluru, is arguably India's most premium-feeling UPI and fintech app. Founded by Kunal Shah in 2018, CRED was built on an unusual premise: it is a members-only platform exclusively accessible to users with a CIBIL credit score of 750 or above. This deliberately narrow eligibility creates a curated, high-trust user base of over 1.4 crore creditworthy members.
+      <br><br>
+      CRED began as a credit card bill payment platform and has since expanded to encompass UPI payments, peer money transfers, offline QR scan-and-pay, Tap to Pay (contactless), rent and education fee payments via credit card, and a fully curated rewards marketplace offering exclusive brand offers, travel deals, and lifestyle experiences. The app supports bill payments across all major Indian banks and NBFC credit cards. Additionally, CRED offers personal loans from Rs 1,000 to Rs 2 crore through regulated lending partners, and actively tracks and presents users' CIBIL scores in-app.
+    </p>
+    <div class="section-title">Key Features</div>
+    <ul class="feature-list">
+      <li>Credit card bill payments and automated tracking</li>
+      <li>UPI payments via QR, Tap to Pay, and transfers</li>
+      <li>Pay rent and school fees via credit card</li>
+      <li>Premium rewards marketplace for travel and lifestyle</li>
+      <li>In-app CIBIL score tracking and improvement tips</li>
+      <li>Personal loans Rs 1K to Rs 2Cr via NBFC partners</li>
+      <li>Hidden charge detection across linked cards</li>
+      <li>Smart expense statements and spend analytics</li>
+    </ul>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>Best-in-class UI/UX among all UPI apps</li>
+          <li>Excellent for managing multiple credit cards</li>
+          <li>Premium rewards with real brand partnerships</li>
+          <li>Credit score tracking helps improve financial health</li>
+          <li>Trusted by 1.4Cr+ high-credit-score members</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>Requires 750+ CIBIL score, not accessible to all</li>
+          <li>Many rewards are vouchers, not direct cashback</li>
+          <li>Font readability issues flagged by some users</li>
+          <li>Rs 99 redemption charges applied in some scenarios</li>
+        </ul>
+      </div>
+    </div>
+    <div class="app-buttons">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.dreamplug.androidapp" target="_blank">
+        <i class="fa-solid fa-download"></i> Download the App
+      </a>
+      <a class="btn" href="https://cred.club" target="_blank">
+        <i class="fa-solid fa-globe"></i> Visit Official Website
+      </a>
+    </div>
+  </div>
+
+  <!-- BONUS INTRO -->
+  <div class="bonus-intro" id="bonus">
+    <div class="bonus-tip-label"><span>💡</span> Bonus Tip</div>
+    <p class="bonus-lead">
+      Also, if you are serious about saving more, it is worth keeping Google Pay and Paytm installed alongside the apps above. Yes, the same apps we talked about in the beginning. Here is the thing though: they do not give cashback on every transaction anymore, but they still run some genuinely good campaigns from time to time. Seasonal offers, merchant-specific deals, bill payment bonuses, referral rewards during festive periods. If you check the offers section of these apps regularly, you will occasionally find a deal that is actually worth using.
+    </p>
+    <p class="bonus-lead" style="margin-top:14px">
+      If you have never used either of them before, here is a quick look at what they are about.
+    </p>
+  </div>
+
+  <!-- ======= GOOGLE PAY ======= -->
+  <div class="app" id="googlepay">
+    <div class="app-header">
+      <span class="app-tag green">Familiar · Campaigns · Simple</span>
+      <h2>Google Pay</h2>
+    </div>
+    <div class="rating-row">
+      <div class="stars-wrap" id="stars-gpay"></div>
+      <span class="rating-num">4.4/5</span>
+      <span class="rating-count">(175M+ Play Store downloads)</span>
+    </div>
+    <img src="https://play-lh.googleusercontent.com/nJb1jp0riNf3zmbbiJwK4l6NYpfV0m_YBfQFJUo7ufGFLndz2yeSRR-e0_dcSlK602o" alt="Google Pay">
+
+    <p class="overview">
+      Google Pay needs little introduction. Launched in India in 2017, it grew explosively on the back of guaranteed scratch card cashback, referral bonuses, and a supremely clean interface that made UPI feel approachable to first-time users. At its peak it was the most downloaded UPI app in the country. Today, Google Pay holds the number two spot in UPI market share, processing hundreds of millions of transactions every month.
+      <br><br>
+      The guaranteed cashback era is over, but Google Pay still runs some of the most polished campaign experiences in the category. Seasonal events like Diwali, IPL, and year-end offers bring genuine deals, merchant-specific cashback on platforms like Swiggy, Amazon, Myntra, and Zomato, and targeted offers for regular users. The Offers section inside the app is the place to check before making any significant payment. The app itself remains one of the fastest and most reliable UPI experiences available.
+    </p>
+    <div class="section-title">Key Features</div>
+    <ul class="feature-list">
+      <li>UPI payments, QR scan, and NFC tap-to-pay</li>
+      <li>Bill payments, mobile recharges, utility payments</li>
+      <li>Seasonal and merchant cashback campaigns</li>
+      <li>Google Pay Later: buy now, pay later credit line</li>
+      <li>Pocket insurance and SIP investments</li>
+      <li>In-app bank balance check</li>
+      <li>Smart contacts with transaction history</li>
+      <li>Safety Check and fraud alerts</li>
+    </ul>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>One of the cleanest, fastest UPI interfaces</li>
+          <li>Occasional merchant and seasonal cashback deals</li>
+          <li>Extremely reliable uptime and transaction success rate</li>
+          <li>Google Pay Later gives a useful short-term credit line</li>
+          <li>Very well supported across all merchant QR codes</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>No guaranteed cashback on regular transactions</li>
+          <li>Scratch cards mostly return "Better Luck Next Time"</li>
+          <li>Platform fee added on some recharges and bill payments</li>
+          <li>Rewards less consistent compared to newer apps</li>
+        </ul>
+      </div>
+    </div>
+    <div class="app-buttons">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.paisa.user" target="_blank">
+        <i class="fa-solid fa-download"></i> Download the App
+      </a>
+      <a class="btn" href="https://pay.google.com/intl/en_in/about/" target="_blank">
+        <i class="fa-solid fa-globe"></i> Visit Official Website
+      </a>
+    </div>
+  </div>
+
+  <!-- ======= PAYTM ======= -->
+  <div class="app" id="paytm">
+    <div class="app-header">
+      <span class="app-tag orange">Super App · Wallet · Campaigns</span>
+      <h2>Paytm</h2>
+    </div>
+    <div class="rating-row">
+      <div class="stars-wrap" id="stars-paytm"></div>
+      <span class="rating-num">4.5/5</span>
+      <span class="rating-count">(100M+ Play Store downloads)</span>
+    </div>
+    <img src="https://wpblogassets.paytm.com/paytmblog/uploads/2025/11/MD-1250_All-new-Paytm-app_-PR-BLOG-4.jpg" alt="Paytm">
+
+    <p class="overview">
+      Paytm, developed by One97 Communications, is arguably the original fintech super app of India. It existed before UPI was even a concept, starting as a mobile recharge platform in 2010. Over the years it grew to include a semi-closed wallet, UPI payments, a payments bank, stock broking, insurance, travel and movie ticketing, and an extensive merchant network. At its peak, Paytm was synonymous with digital payments in India, especially after demonetisation in 2016.
+      <br><br>
+      The past couple of years have been turbulent for Paytm following regulatory action against Paytm Payments Bank in early 2024. The company restructured its banking operations and shifted UPI processing to partner banks. Despite the headlines, the consumer app continues to function normally for UPI payments, bill payments, recharges, and its large catalogue of services. Paytm still runs some of the more creative cashback campaigns in the market, particularly around cricket seasons, festive months, and travel bookings. If you check the Cashback and Offers section regularly, you will come across targeted deals that are genuinely worth using.
+    </p>
+    <div class="section-title">Key Features</div>
+    <ul class="feature-list">
+      <li>UPI payments, QR scan, and Soundbox for merchants</li>
+      <li>Paytm Wallet for quick low-value payments</li>
+      <li>Flight, train, bus, and movie ticket booking</li>
+      <li>Seasonal and campaign-based cashback offers</li>
+      <li>Paytm Postpaid: buy now, pay later credit line</li>
+      <li>Insurance, mutual funds, and gold investment</li>
+      <li>Bill payments across 200+ billers nationwide</li>
+      <li>FASTag recharge and management</li>
+    </ul>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>Most feature-rich app in the UPI category</li>
+          <li>Strong campaign cashback during festive and cricket seasons</li>
+          <li>Best travel booking integration among UPI apps</li>
+          <li>Paytm Wallet works even without UPI bank link</li>
+          <li>Widely accepted by small merchants across India</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>App has become cluttered with too many features</li>
+          <li>Platform fees on recharges and some bill payments</li>
+          <li>Cashback credited to wallet, not directly to bank</li>
+          <li>Past regulatory issues may concern some users</li>
+        </ul>
+      </div>
+    </div>
+    <div class="app-buttons">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=net.one97.paytm" target="_blank">
+        <i class="fa-solid fa-download"></i> Download the App
+      </a>
+      <a class="btn" href="https://paytm.com" target="_blank">
+        <i class="fa-solid fa-globe"></i> Visit Official Website
+      </a>
+    </div>
+  </div>
+
+  <!-- OUTRO / FINAL WORDS -->
+  <div class="outro" id="outro">
+    <div class="bonus-tip-label"><span>🙌🏻</span> Conclusion</div>
+    <p>
+      So, that's it guys. These are the apps I genuinely want you to try and get the most rewards out of. I personally tried and tested all of them and I have to say, I saved quite a bit over the past few months compared to friends who are still sticking to the old platforms out of habit. The difference adds up more than you would expect across a month of regular payments.
+    </p>
+    <p>
+      Do not miss the opportunity. Try a couple of these out, rotate between them, and share this with your friends and family so they can save a little more too. Also, feel free to reach out if you have any doubts or just want to talk about something. Take care of yourself and your loved ones. Bye :)
+    </p>
+  </div>
+
+  <!-- BOTTOM ACTIONS -->
+  <div class="bottom-actions">
+    <button class="action-btn" onclick="sharePage()">
+      <span class="icon"><i class="fa-solid fa-arrow-up-from-bracket"></i></span>
+      <span class="text-wrap">
+        <span class="label">Found this helpful?</span>
+        <span class="sub">Share with friends and family</span>
+      </span>
+    </button>
+    <button class="action-btn" onclick="openLegal()">
+      <span class="icon"><i class="fa-solid fa-file-lines"></i></span>
+      <span class="text-wrap">
+        <span class="label">Read this before you click any link</span>
+        <span class="sub">Transparency, affiliations, and full disclosure</span>
+      </span>
+    </button>
+    <a class="action-btn" href="https://instagram.com" target="_blank">
+      <span class="icon"><i class="fa-brands fa-instagram"></i></span>
+      <span class="text-wrap">
+        <span class="label">Have any doubts? Connect with me</span>
+        <span class="sub">Drop a message on Instagram</span>
+      </span>
+    </a>
+    <a class="action-btn" href="#" target="_blank">
+      <span class="icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      <span class="text-wrap">
+        <span class="label">Check my other projects</span>
+        <span class="sub">More useful guides and resources</span>
+      </span>
+    </a>
+  </div>
+
+  <div class="disclaimer">
+    Disclaimer: This site is a hobby project. It is not from the Government of India, RBI, NPCI, or any of the brands featured above. I have no direct official relationship with any of the apps mentioned. However, I may receive a few in-app perks if you install and use an app through the links above. That does not mean I will show any favouritism.
+  </div>
+
+</div>
+
+<footer>Made with love from 🇮🇳</footer>
+
+<!-- LEGAL MODAL -->
+<div id="legalModal" class="modal" onclick="handleModalClick(event)">
+  <div class="modal-content" id="modalBox">
+    <button class="modal-close" onclick="closeLegal()">×</button>
+    <div class="modal-title">Before You Click Anything</div>
+    <p><strong>What this site is</strong><br>
+    This is a personal, independent hobby project. All information has been compiled from publicly available sources including official app store listings, press releases, and fintech publications, strictly for educational and informational purposes. Nothing here should be taken as the final word on any app.</p>
+    <hr class="divider">
+    <p><strong>No official affiliation</strong><br>
+    This website has no affiliation with any of the brands, applications, companies, or financial institutions mentioned. Navi, Super.money, Kredit.Pe, BHIM, BharatPe, and CRED are trademarks of their respective owners. I am just a regular person writing about apps I find interesting.</p>
+    <hr class="divider">
+    <p><strong>Referral links</strong><br>
+    Some download links on this page may be referral links. If you install and use one of the apps through a link here, I may receive small in-app perks or rewards from the respective platform. This is openly disclosed and does not influence what I write or how I rate these apps.</p>
+    <hr class="divider">
+    <p><strong>Not financial advice</strong><br>
+    Nothing on this website is financial, investment, or legal advice. Any decisions you make, including downloading, installing, or transacting through any app, are entirely your own responsibility. Please read the terms and privacy policies of each app before use.</p>
+    <hr class="divider">
+    <p><strong>Not a government website</strong><br>
+    This site is not affiliated with or authorised by the Government of India, the Reserve Bank of India, the National Payments Corporation of India, or any regulatory authority.</p>
+    <hr class="divider">
+    <p style="color:#bbb;font-size:12px">Last updated: March 2026</p>
+  </div>
+</div>
+
+<script>
+function toggleDark(){
+  const body=document.body,cb=document.getElementById('darkToggle'),label=document.getElementById('toggleLabel');
+  body.classList.toggle('dark');
+  const isDark=body.classList.contains('dark');
+  cb.checked=isDark;
+  label.textContent=isDark?'Light mode':'Dark mode';
+}
+function renderStars(id,rating){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const pct=((rating/5)*100).toFixed(3);
+  el.innerHTML='<span class="stars-empty">★★★★★</span><span class="stars-filled" style="width:'+pct+'%">★★★★★</span>';
+}
+renderStars('stars-navi',4.5);
+renderStars('stars-super',4.6);
+renderStars('stars-kreditpe',4.2);
+renderStars('stars-bhim',4.2);
+renderStars('stars-bharatpe',4.0);
+renderStars('stars-cred',4.5);
+renderStars('stars-gpay',4.4);
+renderStars('stars-paytm',4.5);
+function sharePage(){
+  if(navigator.share){navigator.share({title:document.title,url:window.location.href});}
+  else{if(navigator.clipboard)navigator.clipboard.writeText(window.location.href);alert('Link copied to clipboard!');}
+}
+function openLegal(){document.getElementById('legalModal').classList.add('open');}
+function closeLegal(){document.getElementById('legalModal').classList.remove('open');}
+function handleModalClick(e){if(e.target===document.getElementById('legalModal'))closeLegal();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLegal();});
+</script>
+</body>
+</html>
